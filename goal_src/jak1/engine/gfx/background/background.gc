@@ -10,6 +10,8 @@
 (require "engine/gfx/background/subdivide-h.gc")
 (require "engine/gfx/shrub/shrubbery-h.gc")
 (require "engine/ps2/vu1-macros.gc")
+;; retail cut tests
+(require "engine/draw/draw-node-h.gc")
 
 ;; The "background" is a collection of renderers.
 ;; The recursive draw call through the drawable trees will add drawables to various lists.
@@ -114,6 +116,169 @@
   (label cfg-8)
   (none))
 
+;; RETAIL GEOMETRY REMOVAL
+(define *retail-hide-all* #f)
+(define *retail-hide-enabled* #t)
+(define *retail-hide-level* 'village3)
+(define *retail-hide-count* 0)
+(define *retail-hide-padding* (meters 8.5))
+(define *retail-hide-lowres-test* #t)
+(define *retail-hide-tie-test* #f)
+(define *retail-hide-lores-trees* #t)
+
+(define *retail-hide-box-count* 1)
+
+(define *retail-hide-boxes*
+  (new 'static 'array float 12
+    ;; BOX 1 - Cave gem entrance
+    (meters 1094.005)
+    (meters 48.031)
+    (meters -3600.4)
+    (meters 1101.395)
+    (meters 64.031)
+    (meters -3587.4)
+  ))
+
+(defun retail-hide-id! ((bits (pointer uint8)) (id int))
+  (when (and (>= id 0) (< id 16384))
+    (let ((idx (/ id 8))
+          (mask (shl 1 (- 7 (logand id 7)))))
+      (set! (-> bits idx)
+        (the-as uint8
+          (logand (-> bits idx)
+                  (logxor #xff mask))))))
+  (none))
+
+(defun retail-hide-position? ((v vector))
+
+  (dotimes (i *retail-hide-box-count*)
+    (let ((idx (* i 6))
+          (r (if (= i 0) 0.0 (-> v w)))
+          (p (if (= i 0) *retail-hide-padding* 0.0)))
+
+      (when
+        (and
+          (>= (- (-> v x) r)
+              (- (-> *retail-hide-boxes* idx) p))
+
+          (>= (- (-> v y) r)
+              (- (-> *retail-hide-boxes* (+ idx 1)) p))
+
+          (>= (- (-> v z) r)
+              (- (-> *retail-hide-boxes* (+ idx 2)) p))
+
+          (<= (+ (-> v x) r)
+              (+ (-> *retail-hide-boxes* (+ idx 3)) p))
+
+          (<= (+ (-> v y) r)
+              (+ (-> *retail-hide-boxes* (+ idx 4)) p))
+
+          (<= (+ (-> v z) r)
+              (+ (-> *retail-hide-boxes* (+ idx 5)) p)))
+
+        (return #t))))
+
+  #f)
+  
+(defun retail-hide-tie-node?
+    ((node draw-node)
+     (ties drawable-inline-array-instance-tie))
+
+  (let ((first-idx
+          (- (-> node child id)
+             (-> ties data 0 id)))
+        (matches 0))
+
+    (dotimes (i (-> node child-count))
+      (let ((idx (+ first-idx i)))
+
+        (when (and (>= idx 0)
+                   (< idx (-> ties length)))
+
+          (let ((inst (-> ties data idx)))
+
+            (when
+              (string= (-> inst bucket-ptr name)
+                       "v3-lores-trees.mb")
+
+              (+! matches 1))))))
+
+    (> matches 0)))
+(defun retail-hide-terrain!
+    ((lev level) (bits (pointer uint8)))
+
+  (set! *retail-hide-count* 0)
+
+  (let ((trees (-> lev bsp drawable-trees)))
+    (dotimes (i (-> trees length))
+      (let ((tree (-> trees trees i)))
+
+        (when (>= (-> tree length) 2)
+          (let ((leaf-array
+                  (-> tree data (- (-> tree length) 1)))
+                (node-array
+                  (-> tree data (- (-> tree length) 2))))
+
+            (when
+              (and
+                (or
+                  (= (-> leaf-array type)
+                     drawable-inline-array-tfrag)
+                  (= (-> leaf-array type)
+                     drawable-inline-array-trans-tfrag)
+                  (= (-> leaf-array type)
+                     drawable-inline-array-instance-tie))
+
+                (= (-> node-array type)
+                   drawable-inline-array-node))
+
+              (let ((nodes
+                      (the-as drawable-inline-array-node
+                              node-array)))
+
+                (dotimes (j (-> nodes length))
+                  (let ((node (-> nodes data j)))
+
+                    (when
+                      (and
+                        (= (-> node flags) 0)
+                        (or
+                          ;; Low-resolution terrain removal
+                          (and
+                            *retail-hide-lowres-test*
+                            (or
+                              (= (-> tree type)
+                                 drawable-tree-lowres-tfrag)
+                              (= (-> tree type)
+                                 drawable-tree-lowres-trans-tfrag)))
+
+                          ;; TIE removal
+(and
+  (= (-> tree type)
+     drawable-tree-instance-tie)
+
+  (or
+    *retail-hide-tie-test*
+
+    (and
+      *retail-hide-lores-trees*
+      (= (-> leaf-array type)
+         drawable-inline-array-instance-tie)
+
+      (retail-hide-tie-node?
+        node
+        (the-as drawable-inline-array-instance-tie
+                leaf-array)))))
+
+                          ;; Existing cube-based removal
+                          (retail-hide-position?
+                            (-> node bsphere))))
+
+                      (retail-hide-id! bits (-> node id))
+                      (+! *retail-hide-count* 1)))))))))))
+
+  (none))
+
 (defun add-pc-port-background-data ((dma-buf dma-buffer))
   ;; loop over levels
   (dotimes (lev-idx 2)
@@ -128,6 +293,20 @@
            (set! (-> packet vif1) (new 'static 'vif-tag :cmd (vif-cmd pc-port)))
            (set! (-> dma-buf base) (the pointer (&+ packet 16))))
          (quad-copy! (-> dma-buf base) (-> lev vis-bits) 128)
+         ;; RETAIL GEOMETRY REMOVAL TEST
+;; RETAIL GEOMETRY REMOVAL
+(when (and *retail-hide-enabled*
+           (= (-> lev name) *retail-hide-level*)
+           (= (level-status *level* 'yosemite) 'active))
+
+  (let ((bits (the-as (pointer uint8)
+                     (-> dma-buf base))))
+
+    (if *retail-hide-all*
+        (dotimes (i 2048)
+          (set! (-> bits i) 0))
+
+        (retail-hide-terrain! lev bits))))
          (&+! (-> dma-buf base) (* 16 128)))
         (else
          (let ((packet (the-as dma-packet (-> dma-buf base))))

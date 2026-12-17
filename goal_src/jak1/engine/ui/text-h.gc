@@ -804,6 +804,13 @@
 
   (save-and-load-game #x3000)
   ;; GAME-TEXT-ID ENUM ENDS
+  ;; YOSEMITE ;;
+(yosemite #x4000)
+(yosemite-buzzer #x4001)
+(yosemite-gemgame #x4002)
+(yosemite-ecodrill #x4003)
+(yosemite-findcell1 #x4004)
+(yosemite-findcell2 #x4005)
   )
 
 ;; DECOMP BEGINS

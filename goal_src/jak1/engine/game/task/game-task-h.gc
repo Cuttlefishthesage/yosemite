@@ -124,4 +124,10 @@
   (plunger-lurker-hit 113)
   (leaving-misty 114)
   (assistant-village3 115)
-  (max 116))
+  ;; YOSEMITE ;;
+  (yosemite-findcell1 116)
+(yosemite-findcell2 117)
+(yosemite-ecodrill 118)
+(yosemite-gemgame 119)
+(yosemite-buzzer 120)
+(max 121))

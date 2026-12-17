@@ -426,6 +426,15 @@
     (#when PC_SUBTITLE_DEBUG
       (draw-debug-text-box (-> self font)))))
 
+;; Custom audio subtitle support.
+(define *custom-hint-subtitle-name* (the-as string #f))
+(define *custom-hint-subtitle-frame* 0)
+
+(defun set-custom-hint-subtitle! ((scene string) (frame int))
+  (set! *custom-hint-subtitle-name* scene)
+  (set! *custom-hint-subtitle-frame* frame)
+  (none))
+
 (defstate subtitle-process (subtitle)
   :event
     (behavior ((from process) (argc int) (msg symbol) (block event-message-block))
@@ -511,8 +520,29 @@
                    (dotimes (i (-> scene length))
                      (when (>= pos (-> scene keyframes i frame))
                        (set! keyframe (-> scene keyframes i))))))))))
-        ;; save whatever subtitle we got.
-        (set! (-> self want-subtitle) keyframe))
+        ;; Custom audio subtitle playback.
+(when (and *subtitle-text*
+           *custom-hint-subtitle-name*
+           (not (movie?)))
+
+  (let ((scene
+          (get-scene-by-name
+            *subtitle-text*
+            (pc-subtitle-channel hint-named)
+            *custom-hint-subtitle-name*)))
+
+    (when scene
+      (set! keyframe (the-as subtitle-keyframe #f))
+      (set! (-> self hint-subtitle?) #t)
+
+      (dotimes (i (-> scene length))
+        (when (>= *custom-hint-subtitle-frame*
+                  (-> scene keyframes i frame))
+          (set! keyframe
+                (-> scene keyframes i)))))))
+
+;; Save selected subtitle.
+(set! (-> self want-subtitle) keyframe))
       ;; keep this for later
       (set! (-> self old-spool-name) (-> self spool-name))
       (when *debug-segment*

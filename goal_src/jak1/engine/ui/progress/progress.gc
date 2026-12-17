@@ -503,9 +503,11 @@
   0
   (none))
 
-(defmethod relocate ((this game-count-info) (offset int))
+(defmethod relocate ((this game-count-info) (arg0 int))
   "Load in the game-count-info. This is a bit of a hack."
   (set! *game-counts* this)
+  (set! (-> this data 16 money-count) 150)
+  (set! (-> this data 16 buzzer-count) 7)
   this)
 
 (defmethod relocate ((this progress) (offset int))
@@ -756,7 +758,7 @@
               (sound-play "starts-options")
               (sound-volume-off)
               (set! (-> *game-info* mode) 'play)
-              (initialize! *game-info* 'game (the-as game-save #f) "intro-start")
+              (initialize! *game-info* 'game (the-as game-save #f) "village3-start")
               (set-master-mode 'game))
              (else (sound-play "cursor-options") (set! (-> this next-display-state) (progress-screen invalid)))))
           (((progress-screen memcard-insert))
@@ -782,7 +784,7 @@
               (sound-play "cursor-options")
               (sound-volume-off)
               (set! (-> *game-info* mode) 'play)
-              (initialize! *game-info* 'game (the-as game-save #f) "intro-start")
+              (initialize! *game-info* 'game (the-as game-save #f) "village3-start")
               (set-master-mode 'game))
              (else (sound-play "cursor-options") (set! (-> this next-display-state) (progress-screen invalid)))))
           (((progress-screen memcard-no-space) (progress-screen memcard-not-inserted) (progress-screen memcard-not-formatted))
@@ -791,7 +793,7 @@
               (sound-play "start-options")
               (sound-volume-off)
               (set! (-> *game-info* mode) 'play)
-              (initialize! *game-info* 'game (the-as game-save #f) "intro-start")
+              (initialize! *game-info* 'game (the-as game-save #f) "village3-start")
               (set-master-mode 'game))
              ((nonzero? (-> this display-state-stack 0)) (sound-play "start-options") (set-master-mode 'game))
              (else (sound-play "cursor-options") (set! (-> this next-display-state) (progress-screen invalid)))))
@@ -845,7 +847,7 @@
               (sound-play "start-options")
               (sound-volume-off)
               (set! (-> *game-info* mode) 'play)
-              (initialize! *game-info* 'game (the-as game-save #f) "intro-start")
+              (initialize! *game-info* 'game (the-as game-save #f) "village3-start")
               (set-master-mode 'game))
              (else (sound-play "cursor-options") (set! (-> this next-display-state) (progress-screen invalid)))))))))
   0
@@ -1182,7 +1184,7 @@
                       ((= (-> *pc-settings* speedrunner-mode?) #t) (speedrun-start-full-game-run))
                       ;; start the game normally
                       (else
-                       (initialize! *game-info* 'game (the-as game-save #f) "intro-start")
+                       (initialize! *game-info* 'game (the-as game-save #f) "village3-start")
                        (set! (-> *setting-control* default auto-save) gp-1))))
                   (set-master-mode 'game))
                  (else (set! v0-0 -1) (set! (-> self next-display-state) (the-as progress-screen v0-0)) v0-0)))

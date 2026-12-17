@@ -4963,7 +4963,176 @@
                               :flags (task-flags has-entity)
                               :condition
                               (lambda :behavior process-taskable ((arg0 task-control))
-                                #t)))))))
+                                #t))))
+                                
+                                
+                                
+                                ;; YOSEMITE
+                                
+                                (new 'static 'task-control
+  :current-stage -1
+  :stage
+  (new 'static 'boxed-array :type task-cstage
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-findcell1)
+      :status (task-status need-hint)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-findcell1)
+      :status (task-status need-introduction)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-findcell1)
+      :status (task-status need-reminder)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-findcell1)
+      :status (task-status need-resolution)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))))
+        
+        (new 'static 'task-control
+  :current-stage -1
+  :stage
+  (new 'static 'boxed-array :type task-cstage
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-findcell2)
+      :status (task-status need-hint)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-findcell2)
+      :status (task-status need-introduction)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-findcell2)
+      :status (task-status need-reminder)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-findcell2)
+      :status (task-status need-resolution)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))))
+        
+        (new 'static 'task-control
+  :current-stage -1
+  :stage
+  (new 'static 'boxed-array :type task-cstage
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-ecodrill)
+      :status (task-status need-hint)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-ecodrill)
+      :status (task-status need-introduction)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-ecodrill)
+      :status (task-status need-reminder)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-ecodrill)
+      :status (task-status need-resolution)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))))
+        
+        (new 'static 'task-control
+  :current-stage -1
+  :stage
+  (new 'static 'boxed-array :type task-cstage
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-gemgame)
+      :status (task-status need-hint)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-gemgame)
+      :status (task-status need-introduction)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-gemgame)
+      :status (task-status need-reminder)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-gemgame)
+      :status (task-status need-resolution)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))))
+        
+        (new 'static 'task-control
+  :current-stage -1
+  :stage
+  (new 'static 'boxed-array :type task-cstage
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-buzzer)
+      :status (task-status need-hint)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-buzzer)
+      :status (task-status need-introduction)
+      :flags (task-flags has-entity closed-by-default)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-buzzer)
+      :status (task-status need-reminder)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t))
+    (new 'static 'task-cstage
+      :game-task (game-task yosemite-buzzer)
+      :status (task-status need-resolution)
+      :flags (task-flags has-entity)
+      :condition
+      (lambda :behavior process-taskable ((arg0 task-control))
+        #t)))))))
 
 (defun task-control-reset ((arg0 symbol))
   "Reset all task controls and set their current stage"

@@ -115,7 +115,7 @@
   water-anim-sunken-circular-with-bullys-lod0-jg
   -1
   ((water-anim-sunken-circular-with-bullys-lod0-mg (meters 999999)))
-  :bounds (static-spherem 0 0 0 15))
+  :bounds (static-spherem 0 0 0 45))
 
 (defskelgroup *water-anim-sunken-hall-with-one-whirlpool-sg*
   water-anim-sunken
@@ -143,7 +143,7 @@
   water-anim-sunken-room-above-exit-chamber-lod0-jg
   -1
   ((water-anim-sunken-room-above-exit-chamber-lod0-mg (meters 999999)))
-  :bounds (static-spherem 0 0 0 45))
+  :bounds (static-spherem 0 0 0 450)) ;;SUNKEN LOOK 8!!!
 
 (defskelgroup *water-anim-sunken-hall-before-big-room-sg*
   water-anim-sunken

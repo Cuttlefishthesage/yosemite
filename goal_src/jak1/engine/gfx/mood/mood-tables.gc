@@ -3624,3 +3624,97 @@
 (set! (-> *citadel-mood* sky-texture-interp) *default-interp-table*)
 
 (set! (-> *citadel-mood* num-stars) 0.0)
+
+
+
+
+;; YOSEMITE MOOD STUFF
+
+(define *yosemite-mood-lights-table*
+  (new 'static 'mood-lights-table
+       :data (new 'static 'inline-array mood-lights 8
+         ;; 0: SUNRISE
+         (new 'static 'mood-lights
+              :direction (new 'static 'vector :x -0.037449 :y 0.433626 :z 0.900315 :w 0.000000)
+              :lgt-color (new 'static 'vector :x 0.636620 :y 0.479339 :z 0.128315 :w 1.000000)
+              :amb-color (new 'static 'vector :x 0.200000 :y 0.200000 :z 0.212500 :w 1.000000)
+              :prt-color (new 'static 'vector :w 1.0)
+              :shadow (new 'static 'vector :y -1.0))
+         ;; 1: MORNING
+         (new 'static 'mood-lights
+              :direction (new 'static 'vector :x -0.040994 :y 0.696183 :z 0.716693 :w 0.000000)
+              :lgt-color (new 'static 'vector :x 0.697978 :y 0.700282 :z 0.660473 :w 1.000000)
+              :amb-color (new 'static 'vector :x 0.245000 :y 0.280000 :z 0.350000 :w 1.000000)
+              :prt-color (new 'static 'vector :w 1.0)
+              :shadow (new 'static 'vector :y -1.0))
+         ;; 2: NOON
+         (new 'static 'mood-lights
+              :direction (new 'static 'vector :x 0.000000 :y 1.000000 :z 0.000000 :w 0.000000)
+              :lgt-color (new 'static 'vector :x 0.795775 :y 0.795775 :z 0.795775 :w 1.000000)
+              :amb-color (new 'static 'vector :x 0.360000 :y 0.405000 :z 0.450000 :w 1.000000)
+              :prt-color (new 'static 'vector :w 1.0)
+              :shadow (new 'static 'vector :y -1.0))
+         ;; 3: AFTERNOON
+         (new 'static 'mood-lights
+              :direction (new 'static 'vector :x -0.142762 :y 0.774258 :z -0.616558 :w 0.000000)
+              :lgt-color (new 'static 'vector :x 0.697978 :y 0.700282 :z 0.660473 :w 1.000000)
+              :amb-color (new 'static 'vector :x 0.262500 :y 0.297500 :z 0.350000 :w 1.000000)
+              :prt-color (new 'static 'vector :w 1.0)
+              :shadow (new 'static 'vector :y -1.0))
+         ;; 4: SUNSET
+         (new 'static 'mood-lights
+              :direction (new 'static 'vector :x 0.008337 :y 0.521268 :z -0.853352 :w 0.000000)
+              :lgt-color (new 'static 'vector :x 0.668451 :y 0.503305 :z 0.134731 :w 1.000000)
+              :amb-color (new 'static 'vector :x 0.200000 :y 0.200000 :z 0.200000 :w 1.000000)
+              :prt-color (new 'static 'vector :w 1.0)
+              :shadow (new 'static 'vector :y -1.0))
+         ;; 5: TWILIGHT
+         (new 'static 'mood-lights
+              :direction (new 'static 'vector :x -0.068931 :y 0.196024 :z -0.978173 :w 0.000000)
+              :lgt-color (new 'static 'vector :x 0.028752 :y 0.084313 :z 0.238732 :w 1.000000)
+              :amb-color (new 'static 'vector :x 0.200000 :y 0.200000 :z 0.200000 :w 1.000000)
+              :prt-color (new 'static 'vector :w 1.0)
+              :shadow (new 'static 'vector :y -1.0))
+         ;; 6: EVENING
+         (new 'static 'mood-lights
+              :direction (new 'static 'vector :x -0.068931 :y 0.317065 :z -0.945896 :w 0.000000)
+              :lgt-color (new 'static 'vector :x 0.000999 :y 0.000412 :z 0.059155 :w 1.000000)
+              :amb-color (new 'static 'vector :x 0.100000 :y 0.100000 :z 0.100000 :w 1.000000)
+              :prt-color (new 'static 'vector :w 1.0)
+              :shadow (new 'static 'vector :y -1.0))
+         ;; 7: GREENSUN
+         (new 'static 'mood-lights
+              :direction (new 'static 'vector :x 0.000000 :y 1.000000 :z 0.000000 :w 0.000000)
+              :lgt-color (new 'static 'vector :x 0.000000 :y 0.000000 :z 0.000000 :w 1.000000)
+              :amb-color (new 'static 'vector :x 0.200000 :y 0.225000 :z 0.200000 :w 1.000000)
+              :prt-color (new 'static 'vector :w 1.0)
+              :shadow (new 'static 'vector :y -1.0)))))
+
+(dotimes (i 8)
+  (update-mood-shadow-direction (-> *yosemite-mood-lights-table* data i)))
+
+(define *yosemite-mood*
+  (new 'global 'mood-context))
+
+(set! (-> *yosemite-mood* mood-fog-table)
+      *village1-mood-fog-table*)
+
+(set! (-> *yosemite-mood* mood-lights-table)
+      *yosemite-mood-lights-table*)
+
+(set! (-> *yosemite-mood* mood-sun-table)
+      *village1-mood-sun-table*)
+
+(set! (-> *yosemite-mood* fog-interp)
+      *default-interp-table*)
+
+(set! (-> *yosemite-mood* palette-interp)
+      *default-interp-table*)
+
+(set! (-> *yosemite-mood* sky-texture-interp)
+      *default-interp-table*)
+
+(set! (-> *yosemite-mood* num-stars)
+      85.0)
+
+(make-village1-light-kit *yosemite-mood*)

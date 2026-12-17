@@ -288,7 +288,8 @@
   (cave 13)
   (lavatube 14)
   (citadel 15)
-  (max 16))
+  (yosemite 16)
+  (max 17))
 
 ;; maps level-info indices to the appropriate offset in *level-task-data*
 (define *level-task-data-remap*
@@ -319,6 +320,11 @@
        (level-task-data-index citadel) ;; finalboss?
        (level-task-data-index misty) ;; demo?
        (level-task-data-index misty) ;; intro?
+       (level-task-data-index village1) ;; title 24
+       (level-task-data-index training) ;; halfpipe 25
+       (level-task-data-index training) ;; default-level 26
+       (level-task-data-index village1) ;; test-zone 27
+       (level-task-data-index yosemite)
        ))
 
 ;; maps goal language ID to its name string ID
@@ -1407,7 +1413,66 @@
                       'task-info-data
                       :task-id (game-task citadel-buzzer)
                       :task-name
-                      (new 'static 'array text-id 4 (text-id citadel-buzzer) (text-id citadel-buzzer) (text-id citadel-buzzer) (text-id zero)))))))
+                      (new 'static 'array text-id 4 (text-id citadel-buzzer) (text-id citadel-buzzer) (text-id citadel-buzzer) (text-id zero)))))
+                      
+                      
+                      ;; YOSEMITE
+                      ;; YOSEMITE ;;
+(new 'static 'level-tasks-info
+  :level-name-id (text-id yosemite)
+  :text-group-index 3
+  :nb-of-tasks 6
+  :buzzer-task-index 5
+  :task-info
+  (new 'static 'array task-info-data 8
+    (new 'static 'task-info-data
+      :task-id (game-task yosemite-findcell1)
+      :task-name
+      (new 'static 'array text-id 4
+        (text-id yosemite-findcell1)
+        (text-id yosemite-findcell1)
+        (text-id yosemite-findcell1)
+        (text-id zero)))
+    (new 'static 'task-info-data
+      :task-id (game-task yosemite-findcell2)
+      :task-name
+      (new 'static 'array text-id 4
+        (text-id yosemite-findcell2)
+        (text-id yosemite-findcell2)
+        (text-id yosemite-findcell2)
+        (text-id zero)))
+    (new 'static 'task-info-data
+      :task-id (game-task yosemite-ecodrill)
+      :task-name
+      (new 'static 'array text-id 4
+        (text-id yosemite-ecodrill)
+        (text-id yosemite-ecodrill)
+        (text-id yosemite-ecodrill)
+        (text-id zero)))
+    (new 'static 'task-info-data
+      :task-id (game-task yosemite-gemgame)
+      :task-name
+      (new 'static 'array text-id 4
+        (text-id yosemite-gemgame)
+        (text-id yosemite-gemgame)
+        (text-id yosemite-gemgame)
+        (text-id zero)))
+    (new 'static 'task-info-data
+      :task-id (game-task red-eggtop)
+      :task-name
+      (new 'static 'array text-id 4
+        (text-id red-eggtop)
+        (text-id red-eggtop)
+        (text-id red-eggtop)
+        (text-id zero)))
+    (new 'static 'task-info-data
+      :task-id (game-task yosemite-buzzer)
+      :task-name
+      (new 'static 'array text-id 4
+        (text-id yosemite-buzzer)
+        (text-id yosemite-buzzer)
+        (text-id yosemite-buzzer)
+        (text-id zero)))))))
 
 ;; goes down by 24 or 23 every time
 (define *task-egg-starting-x* (new 'static 'boxed-array :type int32 218 194 171 147 124 100 77 53 30))

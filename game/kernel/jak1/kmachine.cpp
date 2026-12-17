@@ -14,6 +14,7 @@
 #include "common/symbols.h"
 #include "common/util/FileUtil.h"
 #include "common/util/string_util.h"
+#include "game/kernel/common/custom_music.h"
 
 #include "game/external/discord_jak1.h"
 #include "game/graphics/display.h"
@@ -382,6 +383,7 @@ int InitMachine() {
 int ShutdownMachine() {
   StopIOP();
   CloseListener();
+  custom_music_shutdown();
   ShutdownSound();
   ShutdownGoalProto();
 

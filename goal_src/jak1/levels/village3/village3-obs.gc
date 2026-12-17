@@ -39,7 +39,7 @@
   medres-finalboss-lod0-jg
   medres-finalboss-idle-ja
   ((medres-finalboss-lod0-mg (meters 999999)))
-  :bounds (static-spherem 80 120 -150 470)
+  :bounds (static-spherem 80 120 -150 1470)
   :longest-edge (meters 0.01))
 
 (deftype villagec-lava (water-anim) ())

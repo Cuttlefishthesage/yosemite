@@ -387,11 +387,15 @@
       ;; set defaults for weather/music/flava.
       (with-profiler "ambients"
         (set! *weather-off* #f)
-        (let ((v1-13 (-> *game-info* current-continue level)))
-          (dotimes (a0-8 (-> *level* length))
-            (let ((a1-6 (-> *level* level a0-8)))
-              (when (= (-> a1-6 status) 'active)
-                (if (and (= (-> a1-6 name) v1-13) (-> *level* play?)) (set! (-> *setting-control* default music) (-> a1-6 info music-bank)))))))
+        (set! (-> *setting-control* default custom-music) #f)
+
+(let ((v1-13 (-> *game-info* current-continue level)))
+  (dotimes (a0-8 (-> *level* length))
+    (let ((a1-6 (-> *level* level a0-8)))
+      (when (= (-> a1-6 status) 'active)
+        (when (and (= (-> a1-6 name) v1-13) (-> *level* play?))
+          (set! (-> *setting-control* default music) (-> a1-6 info music-bank))
+          (set! (-> *setting-control* default custom-music) (-> a1-6 info custom-music)))))))
         (set! (-> *setting-control* default sound-flava) (the-as uint 49))
         (set! (-> *setting-control* default sound-flava-priority) 0.0)
         ;; find any ambients, and execute them.
@@ -405,6 +409,19 @@
                   (collect-ambients (-> v1-32 bsp) s5-1 0 (-> (scratchpad-object terrain-context) work ambient ambient-list)))))
             (countdown (s4-2 (-> (scratchpad-object terrain-context) work ambient ambient-list num-items))
               (execute-ambient (-> (scratchpad-object terrain-context) work ambient ambient-list items s4-2) s5-1)))))
+      ;; Custom level music.
+(let ((custom-music (-> *setting-control* default custom-music)))
+  (custom-music-update
+    (if (and custom-music
+             (!= custom-music 0)
+             (not (-> *setting-control* target music))
+             (not (-> *setting-control* current music)))
+        (symbol->string custom-music)
+        #f)
+    (-> *setting-control* current music-volume)
+    (if (and (paused?) (!= *master-mode* 'menu)) 1 0)
+    0))
+    
       (add-ee-profile-frame 'draw :r #x40 :b #x40) ;; actor update
       ;; do math, before drawing
       (with-profiler "math-engine"

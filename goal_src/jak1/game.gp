@@ -1658,6 +1658,10 @@
 ;; - force-run: when #t, always forces a rebuild of the level instead of checking the "last modified" timestamp.
 ;; - gen-fr3: when #f, does not generate the .fr3 file for the level. useful for temporarily skipping the slow fr3 build process when
 ;; there's many custom levels that include extra art groups.
+(build-custom-level "yosemite")
+(custom-level-cgo "YOS.DGO" "yosemite/yos.gd")
+(goal-src "levels/yosemite/yosemite-obs.gc" "process-drawable")
+
 (build-custom-level "test-zone")
 ;; the DGO file
 (custom-level-cgo "TSZ.DGO" "test-zone/testzone.gd")
@@ -1681,6 +1685,14 @@
 (build-actor "test-actor" :gen-mesh #t)
 
 (build-actor "on-off-block" :gen-mesh #t)
+
+(build-actor "ecodrilllurker" :gen-mesh #t)
+
+(build-actor "lurkerpedal" :gen-mesh #t)
+
+(build-actor "ramp" :gen-mesh #t)
+
+(build-actor "yosemite-gem" :gen-mesh #t)
 
 ;;;;;;;;;;;;;;;;;;;;;
 ;; Game Engine Code
@@ -2141,6 +2153,7 @@
 
 (goal-src "levels/test-zone/test-zone-obs.gc" "process-drawable")
 (goal-src "levels/common/on-off-block.gc" "process-drawable" "basebutton")
+
 
 
 (group-list "all-code"

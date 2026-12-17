@@ -876,8 +876,14 @@
   (plunger-lurker-hit 113)
   (leaving-misty 114)
   (assistant-village3 115)
-  (max 116)
-  )
+  ;; YOSEMITE ;;
+  (yosemite-findcell1 116)
+(yosemite-findcell2 117)
+(yosemite-ecodrill 118)
+(yosemite-gemgame 119)
+(yosemite-buzzer 120)
+(max 121))
+  
 
 (defenum text-id
   :type uint32
@@ -1702,8 +1708,14 @@
   (input-opts-controller-pressure-sensitivity #x1618)
   (input-opts-analog-sensitivity #x1619)
 ;; GAME-TEXT-ID ENUM ENDS
-  )
-
+;; YOSEMITE ;;
+(yosemite #x4000)
+(yosemite-buzzer #x4001)
+(yosemite-gemgame #x4002)
+(yosemite-ecodrill #x4003)
+(yosemite-findcell1 #x4004)
+(yosemite-findcell2 #x4005)
+)
 
 ;; ----------------------
 ;; File - gkernel-h

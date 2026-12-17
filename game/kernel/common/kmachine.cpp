@@ -40,6 +40,7 @@ namespace MiniAudioLib {
 #include "common/util/Timer.h"
 #include "common/util/font/font_utils.h"
 #include "common/util/string_util.h"
+#include "game/kernel/common/custom_music.h"
 
 #include "game/external/discord.h"
 #include "game/graphics/display.h"
@@ -92,6 +93,7 @@ void kmachine_init_globals_common() {
   MiniAudioLib::ma_engine_uninit(&maEngine);
 #endif
   MiniAudioLib::ma_engine_init(NULL, &maEngine);
+  custom_music_init_engine();
 }
 
 /*!
@@ -1434,6 +1436,7 @@ void init_common_pc_port_functions(
   make_func_symbol_func("resume-main-music", (void*)resumeMainMusic);
 
   make_func_symbol_func("main-music-volume", (void*)changeMainMusicVolume);
+  make_func_symbol_func("custom-music-update", (void*)custom_music_update);
 
   // discord rich presence
   make_func_symbol_func("pc-discord-rpc-set", (void*)set_discord_rpc);

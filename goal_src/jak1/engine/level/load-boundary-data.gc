@@ -375,13 +375,86 @@
                                         (checkpt "snow-across-from-flut" #f)
                                         :bwd
                                         (checkpt "snow-flut-flut" #f))
-                  (static-load-boundary :flags
-                                        ()
-                                        :top 389780.5000
-                                        :bot 201622.1406
-                                        :points
-                                        (4218813.0000 -14413355.0000 4331064.0000 -14524060.0000)
-                                        :fwd (load village3 maincave))
+
+(static-load-boundary :flags ()
+                      :top 327680.0000
+                      :bot 122880.0000
+                      :points
+(4170112.0000 -14388336.0000
+ 4262149.0000 -14295013.0000
+ 4448793.0000 -14479087.0000
+ 4356756.0000 -14572410.0000)
+                      :fwd (load village3 yosemite)
+                      :bwd (load village3 maincave))
+
+;; Keep Village 3 displayed.
+(static-load-boundary :flags ()
+                      :top 327680.0000
+                      :bot 122880.0000
+                      :points
+(4170112.0000 -14388336.0000
+ 4262149.0000 -14295013.0000
+ 4448793.0000 -14479087.0000
+ 4356756.0000 -14572410.0000)
+                      :fwd (display village3 display)
+                      :bwd (display village3 display))
+
+
+
+
+
+(static-load-boundary :flags ()
+                      :top 327680.0000
+                      :bot 122880.0000
+                      :points
+(4190486.0000 -14402676.0000
+ 4210618.0000 -14382262.0000
+ 4362267.0000 -14531822.0000
+ 4342134.0000 -14552237.0000)
+                      :fwd (load village3 yosemite))
+
+
+(static-load-boundary :flags ()
+                      :top 327680.0000
+                      :bot 122880.0000
+                      :points
+(4190486.0000 -14402676.0000
+ 4210618.0000 -14382262.0000
+ 4362267.0000 -14531822.0000
+ 4342134.0000 -14552237.0000)
+                      :fwd (display yosemite display)
+                      :bwd (display yosemite #f))
+
+
+
+(static-load-boundary :flags ()
+                      :top 389780.5000
+                      :bot 201622.1406
+                      :points
+                      (4218813.0000 -14413355.0000
+                       4331064.0000 -14524060.0000)
+                      :fwd (load village3 yosemite))
+
+
+(static-load-boundary :flags ()
+                      :top 389780.5000
+                      :bot 201622.1406
+                      :points
+                      (4218813.0000 -14413355.0000
+                       4331064.0000 -14524060.0000)
+                      :fwd (display yosemite display))
+
+;; Yosemite entrance checkpoint
+(static-load-boundary
+  :flags (player)
+  :top (meters 200.89)
+  :bot (meters 47.14)
+  :points (
+    (meters 1096.36) (meters -3589.79)
+    (meters 1097.55) (meters -3599.32))
+  :bwd (checkpt "yosemite-start" #f)
+  :fwd (checkpt "village3-start" #f))
+
                   (static-load-boundary :flags
                                         ()
                                         :top 320479.0000

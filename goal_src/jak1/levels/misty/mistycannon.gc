@@ -1083,6 +1083,8 @@
         (suspend)))
   :post rider-post)
 
+(define *yosemite-cannon-intro-played* #f)
+
 (defstate mistycannon-waiting-for-player (mistycannon)
   :event
     (behavior ((proc process) (argc int) (message symbol) (block event-message-block))
@@ -1108,7 +1110,15 @@
           (if (< f0-0 (the float (sar (shl (the int (+ (-> v1-0 min) (-> v1-0 value))) 48) 48)))
             (angle-tracker-seek! (-> self tilt) 2730.6667)))
         (mistycannon-method-23 self)
-        (when (and (-> self player-touching-grips?) (not (level-hint-displayed?)))
+        (when (and
+        (-> self player-touching-grips?)
+        (not (level-hint-displayed?))
+        (not
+          (and
+            (= self (process-by-ename "yosemite-gemcannon"))
+            (let ((game (process-by-ename "yosemite-gemgame")))
+              (and game
+                   (= (send-event game 'yosemite-block-cannon) #t))))))
           (set! (-> self player-touching-grips?) #f)
           (hide-hud)
           (level-hint-surpress!)
@@ -1120,10 +1130,37 @@
               (set! (-> gp-0 flags) (font-flags shadow kerning large))
               (print-game-text (lookup-text! *common-text* (text-id press-to-use) #f) gp-0 #f 128 22))
             (when (cpad-pressed? 0 circle)
-              (loop
-                (send-event *target* 'change-mode 'periscope self)
-                (suspend)
-                (suspend)))))
+
+  (when (and
+          (= self (process-by-ename "yosemite-gemcannon"))
+          (not *yosemite-cannon-intro-played*))
+
+    (set! *yosemite-cannon-intro-played* #t)
+
+    (set-setting! 'music 'danger 0.0 0)
+
+    (let ((cam
+            (process-spawn pov-camera
+              (static-vectorm 1101.34 106.46 -3815.43)
+              *training-cam-sg*
+              "precursordoorcam"
+              (the-as pov-camera-flag 0)
+              #f
+              '()
+              :to self)))
+
+      (when cam
+        (let ((cam-handle (ppointer->handle cam)))
+          (while (handle->process cam-handle)
+            (suspend)))))
+
+    (remove-setting! 'music))
+
+  ;; Original cannon entry.
+  (loop
+    (send-event *target* 'change-mode 'periscope self)
+    (suspend)
+    (suspend)))))
         (suspend)))
   :post rider-post)
 
@@ -1145,14 +1182,18 @@
           (let ((t9-0 matrix-rotate-yx!)
                 (a0-1 (-> self tracking))
                 (v1-2 (-> (the-as mistycannon (-> v1-0 0)) rotate)))
-            (t9-0 (-> a0-1 inv-mat) (the float (sar (shl (the int (+ (-> v1-2 min) (-> v1-2 value))) 48) 48)) 3640.889)))
+            (t9-0 (-> a0-1 inv-mat) (the float (sar (shl (the int (+ (-> v1-2 min) (-> v1-2 value))) 48) 48)) 640.889)))
         (suspend))))
 
 (defstate mistycannon-player-control (mistycannon)
-  :event
+    :event
     (behavior ((proc process) (argc int) (message symbol) (block event-message-block))
       (case message
-        (('change-mode) (send-event *camera* 'change-state cam-mistycannon 0))))
+        (('change-mode)
+         (send-event *camera* 'change-state cam-mistycannon 0))
+
+        (('yosemite-end-control)
+         (go mistycannon-waiting-for-player))))
   :exit
     (behavior ()
       (sound-stop (-> self sound-id))

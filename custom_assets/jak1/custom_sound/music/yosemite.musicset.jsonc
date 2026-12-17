@@ -1,0 +1,12 @@
+{
+    "volume_tweak": 0.3,
+    "stream": true,
+    "layers": {
+        "base": "yosemite.wav"
+    },
+    "variants": [
+        {
+            "base": 1.0
+        }
+    ]
+}

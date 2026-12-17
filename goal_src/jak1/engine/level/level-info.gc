@@ -2469,6 +2469,48 @@
             default-level))
 
 ;;;;;;;;; CUSTOM LEVELS
+(define yosemite
+  (new 'static 'level-load-info
+       :index 28
+       :name 'yosemite
+       :visname 'yosemite-vis
+       :nickname 'yos
+       :packages '()
+       :sound-banks '(misty)
+       :music-bank #f
+       :custom-music 'yosemite
+       :ambient-sounds '()
+       :mood '*yosemite-mood*
+       :mood-func 'update-mood-default
+       :ocean '*ocean-map-village2*
+       :sky #t
+       :sun-fade 1.0
+       :continues
+       '((new 'static 'continue-point
+             :name "yosemite-start"
+             :level 'yosemite
+             :trans (new 'static 'vector :x (meters 1100.7242) :y (meters 46.9257) :z (meters -3763.8063) :w 1.0)
+             :quat (new 'static 'quaternion :x 0.0 :y 0.0 :z 0.0 :w 1.0)
+             :camera-trans (new 'static 'vector :x (meters 1102.2919) :y (meters 51.9134) :z (meters -3751.9697) :w 1.0)
+             :camera-rot (new 'static 'array float 9 -0.9913 -0.0000 0.1308 -0.0155 0.9929 -0.1176 -0.1299 -0.1187 -0.9843)
+             :load-commands '()
+             :vis-nick 'yos
+             :lev0 'yosemite
+             :disp0 'display
+             :lev1 'village3
+             :disp1 'display))
+       :tasks '()
+       :priority 100
+       :load-commands '()
+       :alt-load-commands '()
+       :bsp-mask #xffffffffffffffff
+       :bsphere (new 'static 'sphere :x 4394976.5 :y 209204.8 :z -15564129.1 :w 270336.0)
+       :bottom-height (meters -20.0)
+       :run-packages '()
+       :wait-for-load #t))
+
+(cons! *level-load-list* 'yosemite)
+
 (define test-zone
   (new 'static
        'level-load-info

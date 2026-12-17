@@ -407,5 +407,9 @@
   (set! (-> this root) (new 'process 'trsqv))
   (process-drawable-from-entity! this arg0)
   (initialize-skeleton this *cavegem-sg* '())
+   ;; Hide cavegem actor.
+  (logior! (-> this draw status)
+           (draw-status hidden))
+
   (go (method-of-object this idle))
   (none))

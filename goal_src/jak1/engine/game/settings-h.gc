@@ -51,7 +51,8 @@
    (ambient-volume       float)
    (ambient-volume-movie float)
    (dialog-volume-hint   float)
-   (dummy                uint32 11))
+   (custom-music         symbol)
+   (dummy                uint32 10))
   (:methods
    (update-from-engine (_type_ engine) setting-data)))
 

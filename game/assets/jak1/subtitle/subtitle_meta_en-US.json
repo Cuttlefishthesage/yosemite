@@ -7216,6 +7216,38 @@
     ]
   },
   "hints": {
+
+    "GORDY001": {
+    "id": "0",
+    "lines": [
+        {
+            "clear": false,
+            "frame_start": 0,
+            "speaker": "GORDY"
+        },
+        {
+            "clear": false,
+            "frame_start": 320,
+            "speaker": "GORDY"
+        }
+    ]
+},
+"GORDY002": {
+    "id": "0",
+    "lines": [
+        {
+            "clear": false,
+            "frame_start": 0,
+            "speaker": "GORDY"
+        },
+        {
+            "clear": false,
+            "frame_start": 300,
+            "speaker": "GORDY"
+        }
+    ]
+},
+
     "ASSTLP01": {
       "id": "0",
       "lines": [

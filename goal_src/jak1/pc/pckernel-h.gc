@@ -49,6 +49,8 @@
 
 (defun-extern get-pckernel-version pckernel-version)
 
+(defun-extern custom-music-update object float int int none)
+
 (defconstant PS2_VOICE_AMOUNT 48)
 
 (defconstant PC_VOICE_AMOUNT 256)

@@ -99,6 +99,102 @@
 
 (def-mips2c __pc-upload-collide-frag (function object object object none))
 
+;; RETAIL COLLISION REMOVAL TEST
+
+(define *retail-cut-enabled* #t)
+(define *retail-cut-all* #f)
+
+(define *retail-cut-center*
+  (new 'static 'vector :w 1.0))
+
+(define *retail-cut-radius* (meters 5.0))
+(define *retail-cut-count* 0)
+
+(define *retail-cut-box-count* 1)
+
+(define *retail-cut-boxes*
+  (new 'static 'array float 6
+    ;; BOX 1 - collision cut
+    (meters 1084.770)
+    (meters 42.992)
+    (meters -3608.500)
+
+    ;; Maximum XYZ
+    (meters 1093.030)
+    (meters 64.692)
+    (meters -3579.300)
+  ))
+
+(defun retail-cut-vertex? ((v vector) (idx int))
+  (and
+    (>= (-> v x)
+        (-> *retail-cut-boxes* idx))
+    (>= (-> v y)
+        (-> *retail-cut-boxes* (+ idx 1)))
+    (>= (-> v z)
+        (-> *retail-cut-boxes* (+ idx 2)))
+
+    (<= (-> v x)
+        (-> *retail-cut-boxes* (+ idx 3)))
+    (<= (-> v y)
+        (-> *retail-cut-boxes* (+ idx 4)))
+    (<= (-> v z)
+        (-> *retail-cut-boxes* (+ idx 5)))))
+
+(defun retail-cut-triangle?
+    ((obj collide-cache) (src int))
+
+  (dotimes (i *retail-cut-box-count*)
+    (let ((idx (* i 6)))
+
+      (when
+        (and
+          (retail-cut-vertex?
+            (-> obj tris src vertex 0) idx)
+
+          (retail-cut-vertex?
+            (-> obj tris src vertex 1) idx)
+
+          (retail-cut-vertex?
+            (-> obj tris src vertex 2) idx))
+
+        (return #t))))
+
+  #f)
+
+(defun retail-cut-collision! ((obj collide-cache))
+  (let ((dst 0))
+    (dotimes (src (-> obj num-tris))
+
+      (if
+        (or
+          *retail-cut-all*
+          (retail-cut-triangle? obj src))
+
+        ;; Discard triangle.
+        (+! *retail-cut-count* 1)
+
+        ;; Preserve triangle.
+        (begin
+          (when (!= dst src)
+            (dotimes (j 3)
+              (set! (-> obj tris dst vertex j quad)
+                    (-> obj tris src vertex j quad)))
+
+            (set! (-> obj tris dst extra-quad)
+                  (-> obj tris src extra-quad)))
+
+          (+! dst 1))))
+
+    (set! (-> obj num-tris) dst))
+  (none))
+
+(defun retail-cut-level-active? ()
+  (and
+    (= (level-status *level* 'village3) 'active)
+    (= (level-status *level* 'yosemite) 'active)))
+
+
 (defmethod fill-from-background ((obj collide-cache) (bsp-find-mesh-func (function bsp-header int collide-list none)) (import-mesh-func (function collide-cache object none)))
   "This terrible function fills the collide cache with background tris from a bounding box."
   (local-vars (a0-4 int) (a0-6 int))
@@ -135,6 +231,13 @@
         (unpack-background-collide-mesh obj (-> frag mesh) (-> frag inst) 0)
         ;; from scratchpad to collide-cache memory.
         (import-mesh-func obj (-> frag mesh))))
+        ;; RETAIL COLLISION REMOVAL TEST
+(when
+  (and
+    *retail-cut-enabled*
+    (retail-cut-level-active?))
+
+  (retail-cut-collision! obj))
     ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
     ;; Fake it as a prim
     ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
