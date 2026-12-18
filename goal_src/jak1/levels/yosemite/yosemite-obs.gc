@@ -1790,8 +1790,8 @@
   (case wave
     ((1) (new 'static 'yosemite-gemgame-wave-info :enemies 3  :speed 3.0 :spawn-delay (seconds 3.0)))
     ((2) (new 'static 'yosemite-gemgame-wave-info :enemies 6  :speed 4.0 :spawn-delay (seconds 2.5)))
-    ((3) (new 'static 'yosemite-gemgame-wave-info :enemies 9  :speed 5.0 :spawn-delay (seconds 1.5)))
-    (else (new 'static 'yosemite-gemgame-wave-info :enemies 12 :speed 6.0 :spawn-delay (seconds 1.0)))))
+    ((3) (new 'static 'yosemite-gemgame-wave-info :enemies 9  :speed 4.5 :spawn-delay (seconds 2.0)))
+    (else (new 'static 'yosemite-gemgame-wave-info :enemies 12 :speed 5.0 :spawn-delay (seconds 1.5)))))
 
 (deftype yosemite-gemgame (process-drawable)
   ((lane-lurkers   handle 3)

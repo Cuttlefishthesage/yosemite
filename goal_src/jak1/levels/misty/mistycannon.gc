@@ -1243,7 +1243,7 @@
                 (set! s5-0 1)
                 (sound-stop (-> self sound-id)))
               (if (nonzero? gp-0)
-                (debug-percent-bar #t (bucket-id debug) 192 160 (* 0.0033333334 (the float gp-0)) (new 'static 'rgba :r #xff :a #x80)))))
+                (draw-percent-bar 192 160 (* 0.0033333334 (the float gp-0)) (new 'static 'rgba :r #xff :a #x80)))))
           (if (not (cpad-hold? 0 x)) (set! s5-0 0))
           (suspend))))
   :post rider-post)
