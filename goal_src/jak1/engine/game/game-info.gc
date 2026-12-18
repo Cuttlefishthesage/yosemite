@@ -142,6 +142,14 @@
   "Get the permanent storage for a game-task"
   (-> this task-perm-list data arg0))
 
+(defun yosemite-start-time! ()
+  (when *time-of-day-proc*
+    (set! (-> *time-of-day-proc* 0 hour) 8)
+    (set! (-> *time-of-day-proc* 0 minute) 0)
+    (set! (-> *time-of-day-proc* 0 second) 0)
+    (set! (-> *time-of-day-proc* 0 frame) 0))
+  (none))
+
 (defmethod initialize! ((this game-info) (cause symbol) (save-to-load game-save) (continue-point-override string))
   "Initialize the game-info.
     The cause can be 'dead if you die, or 'game to reset everything.
@@ -250,8 +258,13 @@
              (load-game! *game-info* arg3)
              (set! arg2 (get-or-create-continue! *game-info*)))
            (suspend)
-           (start arg0 arg2)
-           (none))
+(when (and (= arg1 'game)
+           (not arg3)
+           arg2
+           (string= (-> arg2 name) "village3-start"))
+  (yosemite-start-time!))
+(start arg0 arg2)
+(none))
          (-> this mode)
          cause
          (get-or-create-continue! this)

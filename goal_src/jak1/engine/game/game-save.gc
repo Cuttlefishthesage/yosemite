@@ -608,6 +608,7 @@
   ;; if we're a new game, set our checkpoint.
   (when (nonzero? (-> save new-game))
     (set-continue! this "village3-start")
+     (yosemite-start-time!)
     (set! save save)
     (goto cfg-134))
   ;; loop over all tags
