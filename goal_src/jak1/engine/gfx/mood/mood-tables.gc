@@ -3679,7 +3679,7 @@
          (new 'static 'mood-lights
               :direction (new 'static 'vector :x -0.068931 :y 0.317065 :z -0.945896 :w 0.000000)
               :lgt-color (new 'static 'vector :x 0.000999 :y 0.000412 :z 0.059155 :w 1.000000)
-              :amb-color (new 'static 'vector :x 0.100000 :y 0.100000 :z 0.100000 :w 1.000000)
+              :amb-color (new 'static 'vector :x 0.130000 :y 0.130000 :z 0.130000 :w 1.000000)
               :prt-color (new 'static 'vector :w 1.0)
               :shadow (new 'static 'vector :y -1.0))
          ;; 7: GREENSUN
